@@ -65,18 +65,40 @@ return [
             'enableStrictParsing' => false,
             'showScriptName' => false,
             'rules' => [
-                [
-                    'class' => 'yii\rest\UrlRule',
-                    'controller' => ['api/user', 'api/transaction'],
-                    'pluralize' => false,
-                ],
-                'GET api/<controller:\w+>' => '<controller>/index',
-                'GET api/<controller:\w+>/<id:\d+>' => '<controller>/view',
-                'POST api/<controller:\w+>' => '<controller>/create',
-                'PUT,PATCH api/<controller:\w+>/<id:\d+>' => '<controller>/update',
-                'DELETE api/<controller:\w+>/<id:\d+>' => '<controller>/delete',
-                'OPTIONS api/<controller:\w+>' => '<controller>/options',
-                'OPTIONS api/<controller:\w+>/<id:\d+>' => '<controller>/options',
+                // Auth
+                'POST api/auth/telegram' => 'auth/telegram',
+                'OPTIONS api/auth/telegram' => 'auth/options',
+
+                // Categories
+                'GET api/categories' => 'categories/index',
+                'POST api/categories' => 'categories/create',
+                'PUT api/categories/<id:[a-f0-9\-]{36}>' => 'categories/update',
+                'DELETE api/categories/<id:[a-f0-9\-]{36}>' => 'categories/delete',
+                'OPTIONS api/categories' => 'categories/options',
+                'OPTIONS api/categories/<id:[a-f0-9\-]{36}>' => 'categories/options',
+
+                // Transactions
+                'GET api/transactions' => 'transactions/index',
+                'GET api/transactions/search' => 'transactions/search',
+                'POST api/transactions' => 'transactions/create',
+                'PUT api/transactions/<id:[a-f0-9\-]{36}>' => 'transactions/update',
+                'DELETE api/transactions/<id:[a-f0-9\-]{36}>' => 'transactions/delete',
+                'OPTIONS api/transactions' => 'transactions/options',
+                'OPTIONS api/transactions/<id:[a-f0-9\-]{36}>' => 'transactions/options',
+
+                // Templates
+                'GET api/templates' => 'templates/index',
+                'POST api/templates' => 'templates/create',
+                'PUT api/templates/<id:[a-f0-9\-]{36}>' => 'templates/update',
+                'DELETE api/templates/<id:[a-f0-9\-]{36}>' => 'templates/delete',
+                'OPTIONS api/templates' => 'templates/options',
+                'OPTIONS api/templates/<id:[a-f0-9\-]{36}>' => 'templates/options',
+
+                // Statistics
+                'GET api/statistics/dashboard' => 'statistics/dashboard',
+                'GET api/statistics/monthly' => 'statistics/monthly',
+                'GET api/statistics/categories' => 'statistics/categories',
+                'OPTIONS api/statistics/<action>' => 'statistics/options',
             ],
         ],
     ],

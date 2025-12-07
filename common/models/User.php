@@ -12,7 +12,11 @@ use yii\web\IdentityInterface;
  * User model
  *
  * @property integer $id
+ * @property integer $telegram_id
  * @property string $username
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $language_code
  * @property string $password_hash
  * @property string $password_reset_token
  * @property string $verification_token
@@ -22,6 +26,10 @@ use yii\web\IdentityInterface;
  * @property integer $created_at
  * @property integer $updated_at
  * @property string $password write-only password
+ *
+ * @property Category[] $categories
+ * @property Transaction[] $transactions
+ * @property Template[] $templates
  */
 class User extends ActiveRecord implements IdentityInterface
 {
@@ -72,7 +80,19 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
+        // JWT token validation will be handled by JwtAuth behavior
+        return static::findOne(['id' => $token['uid'], 'status' => self::STATUS_ACTIVE]);
+    }
+
+    /**
+     * Finds user by telegram_id
+     *
+     * @param integer $telegram_id
+     * @return static|null
+     */
+    public static function findByTelegramId($telegram_id)
+    {
+        return static::findOne(['telegram_id' => $telegram_id, 'status' => self::STATUS_ACTIVE]);
     }
 
     /**
@@ -209,5 +229,59 @@ class User extends ActiveRecord implements IdentityInterface
     public function removePasswordResetToken()
     {
         $this->password_reset_token = null;
+    }
+
+    /**
+     * Gets query for [[Categories]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCategories()
+    {
+        return $this->hasMany(Category::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Transactions]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactions()
+    {
+        return $this->hasMany(Transaction::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Templates]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTemplates()
+    {
+        return $this->hasMany(Template::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function fields()
+    {
+        $fields = parent::fields();
+
+        // Remove sensitive fields
+        unset(
+            $fields['password_hash'],
+            $fields['password_reset_token'],
+            $fields['verification_token'],
+            $fields['auth_key'],
+            $fields['email']
+        );
+
+        // Format dates
+        $fields['created_at'] = function ($model) {
+            return date('c', $model->created_at);
+        };
+
+        return $fields;
     }
 }
