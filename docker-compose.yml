@@ -1,11 +1,10 @@
 version: '3.2'
 
 services:
-
   frontend:
     build: frontend
     ports:
-      - 20080:80
+      - 20090:80
     volumes:
       # Re-use local composer cache via host-volume
       - ~/.composer-docker/cache:/root/.composer/cache:delegated
@@ -15,7 +14,7 @@ services:
   backend:
     build: backend
     ports:
-      - 21080:80
+      - 21090:80
     volumes:
       # Re-use local composer cache via host-volume
       - ~/.composer-docker/cache:/root/.composer/cache:delegated
@@ -23,12 +22,14 @@ services:
       - ./:/app
 
   mysql:
-    image: mysql:5.7
+    image: mysql:8.0
     environment:
       - MYSQL_ROOT_PASSWORD=verysecret
-      - MYSQL_DATABASE=yii2advanced
-      - MYSQL_USER=yii2advanced
-      - MYSQL_PASSWORD=secret
+      - MYSQL_DATABASE=kirim_chiqim_db
+      - MYSQL_USER=kirim_chiqim_db
+      - MYSQL_PASSWORD=kirim_chiqim_db
+    ports:
+      - "3390:3306"
 
   #pgsql:
   #  image: postgres:9.5
