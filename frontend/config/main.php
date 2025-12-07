@@ -14,15 +14,38 @@ return [
     'components' => [
         'request' => [
             'csrfParam' => '_csrf-frontend',
+            'parsers' => [
+                'application/json' => 'yii\web\JsonParser',
+            ],
+            'enableCsrfCookie' => false,
+            'enableCookieValidation' => false,
         ],
         'user' => [
             'identityClass' => 'common\models\User',
-            'enableAutoLogin' => true,
-            'identityCookie' => ['name' => '_identity-frontend', 'httpOnly' => true],
+            'enableAutoLogin' => false,
+            'enableSession' => false,
+            'loginUrl' => null,
         ],
         'session' => [
-            // this is the name of the session cookie used for login on the frontend
             'name' => 'advanced-frontend',
+        ],
+        'response' => [
+            'class' => 'yii\web\Response',
+            'format' => \yii\web\Response::FORMAT_JSON,
+            'charset' => 'UTF-8',
+            'on beforeSend' => function ($event) {
+                $response = $event->sender;
+                if ($response->data !== null && !isset($response->data['success'])) {
+                    $response->data = [
+                        'success' => $response->isSuccessful,
+                        'data' => $response->data,
+                    ];
+                }
+                $response->headers->set('Access-Control-Allow-Origin', '*');
+                $response->headers->set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+                $response->headers->set('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+                $response->headers->set('Access-Control-Allow-Credentials', 'true');
+            },
         ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
@@ -34,16 +57,28 @@ return [
             ],
         ],
         'errorHandler' => [
-            'errorAction' => 'site/error',
+            'class' => 'yii\web\ErrorHandler',
+            'errorAction' => null,
         ],
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
+            'enableStrictParsing' => false,
             'showScriptName' => false,
             'rules' => [
+                [
+                    'class' => 'yii\rest\UrlRule',
+                    'controller' => ['api/user', 'api/transaction'],
+                    'pluralize' => false,
+                ],
+                'GET api/<controller:\w+>' => '<controller>/index',
+                'GET api/<controller:\w+>/<id:\d+>' => '<controller>/view',
+                'POST api/<controller:\w+>' => '<controller>/create',
+                'PUT,PATCH api/<controller:\w+>/<id:\d+>' => '<controller>/update',
+                'DELETE api/<controller:\w+>/<id:\d+>' => '<controller>/delete',
+                'OPTIONS api/<controller:\w+>' => '<controller>/options',
+                'OPTIONS api/<controller:\w+>/<id:\d+>' => '<controller>/options',
             ],
         ],
-        */
     ],
     'params' => $params,
 ];
