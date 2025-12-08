@@ -1,5 +1,13 @@
 RewriteEngine on
 
+# CORS headers - Hamma originlarga ruxsat
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+    Header set Access-Control-Max-Age "86400"
+</IfModule>
+
 # OPTIONS method uchun - index.php ga yo'naltirish
 RewriteCond %{REQUEST_METHOD} OPTIONS
 RewriteRule ^ index.php [L]
