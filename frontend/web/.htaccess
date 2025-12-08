@@ -2,11 +2,13 @@ RewriteEngine on
 
 # CORS headers - barcha requestlar uchun
 <IfModule mod_headers.c>
-    # Origin headerini dinamik o'rnatish
+    # Origin headerini dinamik o'rnatish (Development va Production)
     SetEnvIf Origin "^http://localhost:(5173|5174|5175|5176|5177)$" CORS_ALLOW_ORIGIN=$0
+    SetEnvIf Origin "^https://kirim-chiqim-frontend\.vercel\.app$" CORS_ALLOW_ORIGIN=$0
     Header set Access-Control-Allow-Origin "%{CORS_ALLOW_ORIGIN}e" env=CORS_ALLOW_ORIGIN
     Header set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
     Header set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+    Header set Access-Control-Allow-Credentials "true"
     Header set Access-Control-Max-Age "86400"
 </IfModule>
 
