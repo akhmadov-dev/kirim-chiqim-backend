@@ -17,6 +17,7 @@ return [
             'parsers' => [
                 'application/json' => 'yii\web\JsonParser',
             ],
+            'enableCsrfValidation' => false,  // CSRF validation o'chirilgan (API uchun)
             'enableCsrfCookie' => false,
             'enableCookieValidation' => false,
         ],
