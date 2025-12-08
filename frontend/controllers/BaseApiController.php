@@ -15,6 +15,11 @@ use yii\web\Response;
 class BaseApiController extends Controller
 {
     /**
+     * Disable CSRF validation for all API controllers
+     */
+    public $enableCsrfValidation = false;
+
+    /**
      * {@inheritdoc}
      */
     public function behaviors()
