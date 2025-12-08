@@ -11,6 +11,7 @@ return [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'controllerNamespace' => 'frontend\controllers',
+    'defaultRoute' => 'site/error',  // Default route - API uchun error qaytarish
     'components' => [
         'request' => [
             'csrfParam' => '_csrf-frontend',
@@ -20,6 +21,7 @@ return [
             'enableCsrfValidation' => false,  // CSRF validation o'chirilgan (API uchun)
             'enableCsrfCookie' => false,
             'enableCookieValidation' => false,
+            'baseUrl' => '',  // Root URL
         ],
         'user' => [
             'identityClass' => 'common\models\User',
@@ -62,7 +64,7 @@ return [
         ],
         'urlManager' => [
             'enablePrettyUrl' => true,
-            'enableStrictParsing' => false,
+            'enableStrictParsing' => true,  // Strict parsing yoqildi - faqat rules match bo'ladi
             'showScriptName' => false,
             'rules' => [
                 // Auth
