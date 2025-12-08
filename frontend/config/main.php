@@ -35,16 +35,15 @@ return [
             'charset' => 'UTF-8',
             'on beforeSend' => function ($event) {
                 $response = $event->sender;
+
+                // CORS handled in web/index.php
+
                 if ($response->data !== null && !isset($response->data['success'])) {
                     $response->data = [
                         'success' => $response->isSuccessful,
                         'data' => $response->data,
                     ];
                 }
-                $response->headers->set('Access-Control-Allow-Origin', '*');
-                $response->headers->set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-                $response->headers->set('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
-                $response->headers->set('Access-Control-Allow-Credentials', 'true');
             },
         ],
         'log' => [
@@ -68,6 +67,8 @@ return [
                 // Auth
                 'POST api/auth/telegram' => 'auth/telegram',
                 'OPTIONS api/auth/telegram' => 'auth/options',
+                'POST api/auth/dev-login' => 'auth/dev-login',
+                'OPTIONS api/auth/dev-login' => 'auth/options',
 
                 // Categories
                 'GET api/categories' => 'categories/index',
