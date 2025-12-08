@@ -44,6 +44,7 @@ class AuthController extends BaseApiController
         $userData = JwtHelper::validateTelegramAuth($initData);
 
         if ($userData === false) {
+            Yii::info(json_encode($initData), 'telegram');
             return $this->error('Invalid Telegram data', 401, [
                 'initData' => ['Invalid hash signature']
             ]);
