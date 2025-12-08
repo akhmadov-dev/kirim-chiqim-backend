@@ -11,5 +11,5 @@ return [
     'jwtSecret' => 'your-secret-key-here-change-this-in-production',
 
     // Telegram Bot Settings
-    'telegramBotToken' => getenv('TELEGRAM_BOT_TOKEN') ?: '',
+    'telegramBotToken' => getenv('TELEGRAM_BOT_TOKEN') ?: '7946033916:AAFgVDHkHE8RTpnyN61Yh_22DhBf9CCKLtE',
 ];
