@@ -61,7 +61,7 @@ class CategoriesController extends BaseApiController
         $category = new Category();
         $category->load(Yii::$app->request->post(), '');
 
-        if ($category->validate() && $category->save()) {
+        if ($category->validate() && $category->save(false)) {
             return $this->success($category, 'Category created successfully', 201);
         }
 
@@ -88,7 +88,7 @@ class CategoriesController extends BaseApiController
 
         $category->load(Yii::$app->request->getBodyParams(), '');
 
-        if ($category->validate() && $category->save()) {
+        if ($category->validate() && $category->save(false)) {
             return $this->success($category, 'Category updated successfully');
         }
 

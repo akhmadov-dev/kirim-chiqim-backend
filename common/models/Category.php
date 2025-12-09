@@ -60,7 +60,7 @@ class Category extends ActiveRecord
             [['icon'], 'string', 'max' => 10],
             [['color'], 'string', 'max' => 7],
             [['color'], 'match', 'pattern' => '/^#[0-9A-Fa-f]{6}$/', 'message' => 'Invalid color format. Use #RRGGBB'],
-            [['user_id', 'name'], 'unique', 'targetAttribute' => ['user_id', 'name'], 'message' => 'Category name must be unique'],
+            [['user_id', 'name', 'type'], 'unique', 'targetAttribute' => ['user_id', 'name', 'type'], 'message' => 'Category name must be unique for this type'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
