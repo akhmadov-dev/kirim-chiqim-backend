@@ -58,12 +58,25 @@ class TransactionsController extends BaseApiController
         // Apply filters
         $request = Yii::$app->request;
 
-        if ($from_date = $request->get('from_date')) {
-            $query->andWhere(['>=', 'date', date('Y-m-d H:i:s', strtotime($from_date))]);
-        }
+        // Default: filter by current month if no date filters provided
+        $from_date = $request->get('from_date');
+        $to_date = $request->get('to_date');
 
-        if ($to_date = $request->get('to_date')) {
-            $query->andWhere(['<=', 'date', date('Y-m-d H:i:s', strtotime($to_date))]);
+        if (!$from_date && !$to_date) {
+            // Get current month start and end
+            $currentMonthStart = date('Y-m-01 00:00:00');
+            $currentMonthEnd = date('Y-m-t 23:59:59');
+
+            $query->andWhere(['>=', 'date', $currentMonthStart]);
+            $query->andWhere(['<=', 'date', $currentMonthEnd]);
+        } else {
+            if ($from_date) {
+                $query->andWhere(['>=', 'date', date('Y-m-d H:i:s', strtotime($from_date))]);
+            }
+
+            if ($to_date) {
+                $query->andWhere(['<=', 'date', date('Y-m-d H:i:s', strtotime($to_date))]);
+            }
         }
 
         if ($type = $request->get('type')) {
@@ -77,26 +90,12 @@ class TransactionsController extends BaseApiController
         // Order by date DESC
         $query->orderBy(['date' => SORT_DESC]);
 
-        // Pagination
-        $page = (int) $request->get('page', 1);
-        $limit = min((int) $request->get('limit', 50), 100);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'pagination' => [
-                'page' => $page - 1,
-                'pageSize' => $limit,
-            ],
-        ]);
+        // Get all records without pagination
+        $transactions = $query->all();
 
         return $this->success([
-            'items' => $dataProvider->getModels(),
-            'pagination' => [
-                'page' => $page,
-                'limit' => $limit,
-                'total' => $dataProvider->getTotalCount(),
-                'pages' => ceil($dataProvider->getTotalCount() / $limit),
-            ],
+            'items' => $transactions,
+            'total' => count($transactions),
         ]);
     }
 
