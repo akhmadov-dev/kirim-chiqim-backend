@@ -58,3 +58,22 @@ frontend
 vendor/                  contains dependent 3rd-party packages
 environments/            contains environment-based overrides
 ```
+
+## 🗄️ Database Backup
+
+Automatic daily database backups with Telegram notifications.
+
+### Quick Start:
+
+```bash
+# Test Telegram connection
+php yii backup/test
+
+# Create manual backup
+php yii backup/create
+
+# Setup daily cron job (2 AM)
+0 2 * * * cd /path/to/project && php yii backup/create
+```
+
+For detailed setup instructions, see [BACKUP_SETUP.md](BACKUP_SETUP.md).
