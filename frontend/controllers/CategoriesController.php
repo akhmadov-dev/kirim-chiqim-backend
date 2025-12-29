@@ -44,7 +44,11 @@ class CategoriesController extends BaseApiController
     {
         $categories = Category::find()
             ->where(['user_id' => Yii::$app->user->id])
-            ->orderBy(['type' => SORT_ASC, 'name' => SORT_ASC])
+            ->orderBy([
+                'type' => SORT_ASC,
+                'usage_count' => SORT_DESC,
+                'name' => SORT_ASC
+            ])
             ->all();
 
         return $this->success($categories);

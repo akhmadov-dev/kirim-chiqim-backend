@@ -16,6 +16,7 @@ use yii\helpers\StringHelper;
  * @property string $icon
  * @property string $color
  * @property string $type
+ * @property int $usage_count
  * @property int $created_at
  * @property int $updated_at
  *
@@ -53,7 +54,7 @@ class Category extends ActiveRecord
     {
         return [
             [['name', 'icon', 'color', 'type'], 'required'],
-            [['user_id', 'created_at', 'updated_at'], 'integer'],
+            [['user_id', 'usage_count', 'created_at', 'updated_at'], 'integer'],
             [['type'], 'string'],
             [['type'], 'in', 'range' => [self::TYPE_INCOME, self::TYPE_EXPENSE]],
             [['name'], 'string', 'max' => 50],
@@ -173,6 +174,7 @@ class Category extends ActiveRecord
             'icon',
             'color',
             'type',
+            'usage_count',
             'user_id',
             'created_at' => function ($model) {
                 return date('c', $model->created_at);

@@ -118,6 +118,34 @@ class Transaction extends ActiveRecord
     }
 
     /**
+     * After save - increment category usage_count
+     */
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+
+        if ($insert) {
+            // Increment usage_count for new transaction
+            Category::updateAllCounters(['usage_count' => 1], ['id' => $this->category_id]);
+        } elseif (isset($changedAttributes['category_id']) && $changedAttributes['category_id'] !== $this->category_id) {
+            // If category changed, decrement old category and increment new one
+            Category::updateAllCounters(['usage_count' => -1], ['id' => $changedAttributes['category_id']]);
+            Category::updateAllCounters(['usage_count' => 1], ['id' => $this->category_id]);
+        }
+    }
+
+    /**
+     * After delete - decrement category usage_count
+     */
+    public function afterDelete()
+    {
+        parent::afterDelete();
+
+        // Decrement usage_count when transaction is deleted
+        Category::updateAllCounters(['usage_count' => -1], ['id' => $this->category_id]);
+    }
+
+    /**
      * Generate UUID v4
      * @return string
      */
